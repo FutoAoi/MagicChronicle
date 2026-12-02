@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -76,7 +77,7 @@ public class AttackManager : MonoBehaviour
     /// 攻撃指示
     /// </summary>
     /// <param name="isPlayer"></param>
-    public IEnumerator AttackTurn(bool isPlayer,AttackMagic magicOverride = null)
+    public IEnumerator AttackTurn(bool isPlayer,AttackMagic magicOverride = null,bool isSingleShot = false)
     {
         IsAttack = true;
         AttackMagicIndex = 0;
@@ -95,7 +96,7 @@ public class AttackManager : MonoBehaviour
         }
         else
         {
-            AttackMagicIndex = 1 + _stageManager.EnemyList[_enemyPos.x].GetBuffCount(BuffType.Rapid);
+            AttackMagicIndex = isSingleShot ? 1 : 1 + _stageManager.EnemyList[_enemyPos.x].GetBuffCount(BuffType.Rapid);
             int time = AttackMagicIndex;
             for (int i = 0; i < time; i++)
             {
@@ -237,6 +238,56 @@ public class AttackManager : MonoBehaviour
             }
             count = 0;
 
+            //特殊攻撃魔法
+            foreach (Enemy enemy in _stageManager.EnemyList)
+            {
+                if (enemy.IsBoss && _stageManager.BossPos != count)   // ボスは1回だけ
+                {
+                    count++;
+                    continue;
+                }
+                if (enemy.IsSpecialAttack && enemy.Data.IsSpecialAttackMagic && !enemy.IsDead)
+                {
+                    yield return new WaitForSeconds(enemy.PlaySpecialAttackMotion());
+
+                    CriAudioManager.Instance.PlaySe("SE_MagicShot");
+                    _enemyPos = new Vector2Int(count, _width - 1);
+                    _enemyRectTr = enemy.GetComponent<RectTransform>();
+                    StartCoroutine(AttackTurn(false, enemy.Data.SpecialAttackMagic, true));
+                    yield return new WaitUntil(() => _isFinishEnemyAttack);
+                    _isFinishEnemyAttack = false;
+
+                    if (_gameManager.Player.IsDead) yield break;
+                }
+                count++;
+            }
+            count = 0;
+
+            //仲間呼ぶ
+            if (_stageManager.Stage.IsBossStage)
+            {
+                Enemy boss = _stageManager.EnemyList[_stageManager.BossPos.GetValueOrDefault()];
+                Debug.Log("ボスの特殊攻撃フラグ: " + boss.IsSpecialAttack);
+                if (boss.Data.IsCallFriend && boss.IsSpecialAttack)
+                {
+                    List<Enemy> deadEnemies = new List<Enemy>();
+                    foreach (Enemy enemy in _stageManager.EnemyList)
+                    {
+                        if (enemy.IsDead)
+                        {
+                            deadEnemies.Add(enemy);
+                        }
+                    }
+
+                    Debug.Log("呼び出し可能な敵の数: " + deadEnemies.Count);
+                    if (deadEnemies.Count <= boss.Data.CallFriendCount && deadEnemies.Count > 0)
+                    {
+                        deadEnemies[UnityEngine.Random.Range(0, deadEnemies.Count)]
+                            .Replace(boss.Data.CallFriendIDs[UnityEngine.Random.Range(0, boss.Data.CallFriendIDs.Length)]);
+                        yield return new WaitForSeconds(boss.PlaySpecialAttackMotion());
+                    }
+                }
+            }
 
             //盤面干渉
             foreach (Enemy enemy in _stageManager.EnemyList)
@@ -256,6 +307,7 @@ public class AttackManager : MonoBehaviour
                 }
                 count++;
             }
+
 
             if (CheckEnemy())
             {
