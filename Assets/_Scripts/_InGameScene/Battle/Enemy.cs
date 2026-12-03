@@ -15,6 +15,7 @@ public class Enemy : CharacterBase
     public EnemyData Data => _enemy;
     public bool IsBoss => _isBoss;
     public bool IsPhantom => _isPhantom;
+    public int CurrentSAT => _currentSAT;
     public SkeletonAnimation SkeletonAnimation => _skeletonAnimation;
 
     [Header("エネミー詳細")]

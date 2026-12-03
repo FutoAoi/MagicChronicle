@@ -162,7 +162,8 @@ public enum BossType : byte
 {
     None,
     Guardian,
-    Chronicle
+    Chronicle,
+    Kairos
 }
 
 public enum EventResultType : byte
