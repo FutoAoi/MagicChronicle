@@ -34,7 +34,10 @@ public class ClearTextAnimation : MonoBehaviour
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {
-                
+                if(GameManager.Instance.CurrentUIManager.TryGetComponent<UIManager_Clear>(out var manager))
+                {
+                    manager.ToggleActive(true);
+                }
             });
     }
 }
@@ -45,6 +48,7 @@ public class EndingTextData
     [SerializeField,TextArea(3,4)] private string _text;
 }
 
+[Serializable]
 [CreateAssetMenu(fileName = "EndingTextDataBase", menuName = "ScriptableObjects/EndingTextDataBase", order = 1)]
 public class EndingTextDataBase : ScriptableObject
 {
