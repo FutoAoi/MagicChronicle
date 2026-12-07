@@ -9,7 +9,6 @@ public class EffectDamageAll : IEffect
     public void OnExcute(AttackMagic magic)
     {
         GameManager.Instance.Player.DamageFromMagicAttacks(_damageAmount, magic.CurrentSlot, _attackMagic);
-        CriAudioManager cri = CriAudioManager.Instance;
         _attackTargets = GameManager.Instance.StageManager.EnemyList.FindAll(enemy => enemy.IsDead != true);
         if (_attackTargets.Count == 0) return;
         bool bossAttack = false;
