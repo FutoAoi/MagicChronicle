@@ -20,7 +20,7 @@ MonoBehaviour:
   _playerSprite: {fileID: 0}
   _isPlayable: 1
   _playerDescription: "\u8AAC\u660E"
-  _playerPrefab: {fileID: 9108229096318833011, guid: 88e5fd38ab6a8ed499dee599d84fc081, type: 3}
+  _playerPrefab: {fileID: 2639638803697146796, guid: bdefc94a7b245d446b07a92f0940bbe5, type: 3}
   _cardImage: {fileID: -2411550607168409038, guid: b0c6ebffb231b244a9b752054cf2dac1, type: 3}
   _cardMaskImage: {fileID: -362608488966108197, guid: 3e045c68c30cd7b4ba8a2b68af15beb0, type: 3}
   _cardBackImage: {fileID: 3204546249330594266, guid: 18c8e1632ce47624abcc2f0e50b3a213, type: 3}

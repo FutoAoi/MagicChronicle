@@ -226,7 +226,7 @@ public class Enemy : CharacterBase
             {
                 if (IsBoss)
                 {
-                    track = _skeletonAnimation.AnimationState.SetAnimation(0, "ground_motion", false);
+                    track = _skeletonAnimation.AnimationState.SetAnimation(0, "special_motion", false);
                 }
                 else
                 {
@@ -280,7 +280,7 @@ public class Enemy : CharacterBase
     public float PlaySpecialAttackMotion()
     {
         if (_skeletonAnimation == null) return 0f;
-        TrackEntry track = _skeletonAnimation.AnimationState.SetAnimation(0, "ground_motion", false);//å„Ç≈ç∑Çµë÷Ç¶
+        TrackEntry track = _skeletonAnimation.AnimationState.SetAnimation(0, "special_motion", false);//å„Ç≈ç∑Çµë÷Ç¶
         _skeletonAnimation.AnimationState.AddAnimation(0, "idle_motion", true, 0);
         return track.Animation.Duration;
     }

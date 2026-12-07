@@ -15,7 +15,7 @@ MonoBehaviour:
   _enemyID: 400
   _enemyName: "\u5211\u622E\u306E\u5BE9\u554F\u5B98 \u30A2\u30B9\u30BF\u30ED\u30C8"
   _sprite: {fileID: 21300000, guid: d7fd1366f858fd848a895b461706de31, type: 3}
-  _spineEnemy: {fileID: 957196444655489780, guid: 7d6524c57eb4afb47bc9bb6a38ddc0f6, type: 3}
+  _spineEnemy: {fileID: 4342682858249155695, guid: d417e44b20386bf41a93dbda2e7be00d, type: 3}
   _enemyHP: 60
   _enemyAP: 3
   _enemyAttackTime: 0

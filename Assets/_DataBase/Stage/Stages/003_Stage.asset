@@ -29,4 +29,6 @@ MonoBehaviour:
     _enemyPosition: 0
   - _enemyID: 104
     _enemyPosition: 3
+  - _enemyID: 106
+    _enemyPosition: 4
   _isBossStage: 0

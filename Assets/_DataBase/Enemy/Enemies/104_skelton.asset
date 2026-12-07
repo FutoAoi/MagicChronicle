@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51e2a5f21979bbf47aa58b65548b088c, type: 3}
-  m_Name: 103_Enemy3
+  m_Name: 104_skelton
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  _enemyID: 103
+  _enemyID: 104
+  _enemyName: "\u30B9\u30B1\u30EB\u30C8\u30F3"
   _sprite: {fileID: -1070814208690267576, guid: 8f68416fe64d3754f9e02a29397dcef7, type: 3}
-  _spineEnemy: {fileID: 1659888541413378642, guid: 5bd8f47f1cf8f5c43ba2d8c303a2e7a7, type: 3}
-  _enemyHP: 15
-  _enemyAP: 2
-  _enemyAttackTime: 0
+  _spineEnemy: {fileID: 4420564760697818695, guid: 59e636d08260db4498dee95f86c24344, type: 3}
+  _enemyHP: 20
+  _enemyAP: 3
+  _enemyAttackTime: 1
   _enemyAT: 1
   _isBoss: 0
   _isShadow: 0
@@ -27,8 +28,13 @@ MonoBehaviour:
   _isSpecialAttack: 1
   _enemySAT: 1
   _canBoardInterference: 1
-  _effectTime: 1
+  _effectTime: 2
   _cardEffectID: cb000000
   _canBuff: 0
   _buffs: 
-  _rewardAmount: c8000000fa000000
+  _isSpecialAttackMagic: 0
+  _specialAttackMagic: {fileID: 0}
+  _isCallFriend: 0
+  _callFriendCount: 2
+  _callFriendIDs: 
+  _rewardAmount: 5802000020030000
