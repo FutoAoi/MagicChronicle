@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class ClearTextAnimation : MonoBehaviour
 {
-    public bool IsPlaying => _tweener != null && _tweener.IsPlaying();
+    public bool IsPlaying => _tweener != null && _tweener.IsActive() && _tweener.IsPlaying();
     [Header("-----参照-----")]
     [SerializeField] private TextMeshProUGUI _text;
     [SerializeField] private Image _toggle;
@@ -50,9 +50,17 @@ public class ClearTextAnimation : MonoBehaviour
                 Vector3 pos = new Vector3(c.bottomRight.x, c.baseLine, 0f) + _toggleSpanPos;
                 _toggleTr.localPosition = pos;
                 _toggle.gameObject.SetActive(true);
-                _toggle.color = new Color(_toggle.color.r, _toggle.color.g, _toggle.color.b, 1f);
-                _toggleTweener = _toggle.DOFade(0f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InQuad);
+                _toggle.color = new Color(_toggle.color.r, _toggle.color.g, _toggle.color.b, 0f);
+                _toggleTweener = _toggle.DOFade(1f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InQuad);
             });
+    }
+
+    public void InvisibleAnimation()
+    {
+        _toggleTweener?.Kill();
+        _tweener?.Kill();
+        _toggle.gameObject.SetActive(false);
+        _text.DOFade(0f,0.2f);
     }
 }
 [Serializable]
