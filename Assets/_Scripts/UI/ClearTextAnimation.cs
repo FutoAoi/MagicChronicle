@@ -2,14 +2,18 @@ using DG.Tweening;
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ClearTextAnimation : MonoBehaviour
 {
     public bool IsPlaying => _tweener != null && _tweener.IsPlaying();
     [Header("-----参照-----")]
     [SerializeField] private TextMeshProUGUI _text;
+    [SerializeField] private Image _toggle;
+    [SerializeField] private RectTransform _toggleTr;
+    [SerializeField] private Vector3 _toggleSpanPos;
 
-    private Tweener _tweener;
+    private Tweener _tweener,_toggleTweener;
 
     public void NextText(EndingTextData textData)
     {
@@ -18,8 +22,11 @@ public class ClearTextAnimation : MonoBehaviour
 
     private void TextAnimation(string text,float duration)
     {
+        _toggleTweener?.Kill();
         _tweener?.Kill();
+        _toggle.gameObject.SetActive(false);
         _text.text = text;
+        _text.ForceMeshUpdate();
         _text.maxVisibleCharacters = 0;
         int length = 0;
         _tweener = DOTween.To(() => length,
@@ -34,10 +41,17 @@ public class ClearTextAnimation : MonoBehaviour
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {
-                if(GameManager.Instance.CurrentUIManager.TryGetComponent<UIManager_Clear>(out var manager))
-                {
-                    manager.ToggleActive(true);
-                }
+                var info = _text.textInfo;
+                int index = info.characterCount - 1;
+                while (index >= 0 && !info.characterInfo[index].isVisible) index--;
+                if (index < 0) return;
+
+                var c = info.characterInfo[index];
+                Vector3 pos = new Vector3(c.bottomRight.x, c.baseLine, 0f) + _toggleSpanPos;
+                _toggleTr.localPosition = pos;
+                _toggle.gameObject.SetActive(true);
+                _toggle.color = new Color(_toggle.color.r, _toggle.color.g, _toggle.color.b, 1f);
+                _toggleTweener = _toggle.DOFade(0f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InQuad);
             });
     }
 }
