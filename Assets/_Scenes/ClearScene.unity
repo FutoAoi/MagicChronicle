@@ -1814,7 +1814,7 @@ MonoBehaviour:
   _endingTextDataBase: {fileID: 11400000, guid: 35a4d9cded530434db2097dc45d8828f, type: 2}
   _clearTextAnimation: {fileID: 463471426}
   _staffrollAnimation: {fileID: 2024370475}
-  _tyText: {fileID: 0}
+  _tyText: {fileID: 676151528}
   _startTime: 0.5
 --- !u!4 &1810629757
 Transform:
