@@ -4692,14 +4692,14 @@ MonoBehaviour:
   _buffDataBase: {fileID: 11400000, guid: d7505e2156f97bc45825e7c5a58c379b, type: 2}
   _stageDataBase: {fileID: 11400000, guid: de974fe0ee6462e4da49dfcc42f365db, type: 2}
   _enemyDataBase: {fileID: 11400000, guid: b7a9ebc6f60867944aeb35fa0b7d2dab, type: 2}
-  _mapData: {fileID: 11400000, guid: 0326f7ba0d57d4d44a5b55472f0473c0, type: 2}
+  _mapData: {fileID: 11400000, guid: 68f99be4861ed3b4687ff622a31f7a5d, type: 2}
   _playerDataBase: {fileID: 11400000, guid: 4705550788ba4d9409033d536aeffd3b, type: 2}
   _generateMapData:
     Floors: []
     CurrentFloorIndex: 0
     CurrentRoomIndex: 0
   _keywordDataBase: {fileID: 11400000, guid: 19c8b3ebc53a79a499a7744b38065641, type: 2}
-  StageID: 50
+  StageID: 400
   CurrentPhase: 6
   Reset: 0
   IsEnemyAction: 0

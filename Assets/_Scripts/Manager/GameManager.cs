@@ -208,16 +208,16 @@ public class GameManager : MonoBehaviour
 
     void UpdateReward()
     {
-        if( _currentScene == SceneType.InGameScene_Boss || _currentScene == SceneType.InGameScene_Boss_Android)
-        {
-            if(!_isChangeScene)
-            {
-                SceneChange(SceneType.ClearScene);
-                InitializeData();
-                _isChangeScene = true;
-            }
-            return;
-        }
+        //if( _currentScene == SceneType.InGameScene_Boss || _currentScene == SceneType.InGameScene_Boss_Android)
+        //{
+        //    if(!_isChangeScene)
+        //    {
+        //        SceneChange(SceneType.ClearScene);
+        //        InitializeData();
+        //        _isChangeScene = true;
+        //    }
+        //    return;
+        //}
         if (!_isReward)
         {
             _uiManagerButtle.DisplayReward();
