@@ -539,7 +539,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -772,7 +772,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -30.000002, y: -25.000002}
+  m_AnchoredPosition: {x: -30.000002, y: -190.1}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &639528856
@@ -1690,7 +1690,7 @@ MonoBehaviour:
     \u6843\u9999\n\u9060\u85E4 \u745E\u5B63\n\u677E\u6751 \u8389\u4E16\n\u91CE\u6751
     \u5468\u5E73\n\n<style=\"Role\">\u30B5\u30A6\u30F3\u30C9</style>\n\u5B89\u798F
     \u771F\u8056\n\u5927\u6A4B \u8AD2\u8F14\n\u77F3\u95A2 \u4E03\u6D77\n\n<style=\"Role\">\u6620\u50CF\u5236\u4F5C</style>\n\u30AD\u30CE\u30CD\u30B9
-    \u30B9\u30C6\u30D0\u30F3\n\n<style=\"Role\">\u4F7F\u7528\u30C4\u30FC\u30EB</style>\nUnity\nCRIWARE\nSpine\nDOTween\n\n<style=\"Role\">\u5236\u4F5C</style>\nMagicChronicle\u958B\u767A\u672C\u90E8\n\n\n\n"
+    \u30B9\u30C6\u30D0\u30F3\n\n<style=\"Role\">\u4F7F\u7528\u30C4\u30FC\u30EB</style>\nUnity\nCRIWARE\nSpine\nDOTween\n\n<style=\"Role\">\u5236\u4F5C</style>\nMagicChronicle\u958B\u767A\u672C\u90E8\n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 19c8b6bda3bea3342b2931d5d7cd5972, type: 2}
   m_sharedMaterial: {fileID: 6909926914990174243, guid: 19c8b6bda3bea3342b2931d5d7cd5972, type: 2}
