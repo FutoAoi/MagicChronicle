@@ -9,16 +9,22 @@ public class MapView : MonoBehaviour
     [SerializeField] private MapManager _mapManager;
     [SerializeField] private Image _circle;
 
+    private const float RoomSpacing = 200f;
+    private const float RoomHorizontalOffset = 28f;
+    private const int RoomLayoutSeed = 317;
+    private const float CurrentRoomHeightFraction = 0.2f;
+
+    private static readonly Color RouteColor = new Color32(77, 72, 94, 180);
+    private static readonly Color AvailableRouteColor = new Color32(173, 105, 39, 255);
+
+    private readonly List<(Room From, Image Route)> _routes = new();
     private Room[][] _roomViews;
-    float _xSpacing;
-    float _ySpacing;
-    float _offsetX;
-    float _offsetY;
-    float _x;
-    float _y;
+    private ScrollRect _scrollRect;
+    private float _firstFloorY = -500f;
 
     public void Start()
     {
+        _circle.raycastTarget = false;
         CreateMap(GameManager.Instance.GenerateMapData);
         _circle.sprite = GameManager.Instance.PlayerDataBase.GetPlayerData(GameManager.Instance.PlayerType).StageSerectIconImage;
     }
@@ -30,7 +36,24 @@ public class MapView : MonoBehaviour
     public void CreateMap(GenerateMapData mapData)
     {
         int floorCount = mapData.Floors.Length;
+        _scrollRect = GetComponentInParent<ScrollRect>();
+        if (_scrollRect != null && _scrollRect.content == transform && _scrollRect.viewport != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            float viewportHeight = _scrollRect.viewport.rect.height;
+            float floorSpan = (floorCount - 1) * RoomSpacing;
+            float contentHeight = viewportHeight + floorSpan;
+            _scrollRect.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
+            _firstFloorY = viewportHeight * CurrentRoomHeightFraction - contentHeight * 0.5f;
+        }
+        else
+        {
+            _scrollRect = null;
+        }
+
+        _routes.Clear();
         _roomViews = new Room[floorCount][];
+        System.Random layoutRandom = new(RoomLayoutSeed);
 
         for (int f = 0; f < floorCount; f++)
         {
@@ -44,7 +67,7 @@ public class MapView : MonoBehaviour
 
                 RectTransform rt = room.GetComponent<RectTransform>();
 
-                rt.anchoredPosition = GetRoomPosition(f, r, roomCount);
+                rt.anchoredPosition = GetRoomPosition(f, r, roomCount, layoutRandom);
 
                 _roomViews[f][r] = room;
             }
@@ -74,16 +97,14 @@ public class MapView : MonoBehaviour
 
                 foreach (int next in data.NextRoomIndices)
                 {
-                    DrawUILine(
-                        _roomViews[f][r].GetComponent<RectTransform>(),
-                        _roomViews[f + 1][next].GetComponent<RectTransform>()
-                    );
+                    Room from = _roomViews[f][r];
+                    Image route = DrawUILine(from.GetComponent<RectTransform>(), _roomViews[f + 1][next].GetComponent<RectTransform>());
+                    _routes.Add((from, route));
                 }
             }
         }
 
         UpdataPlayerPosition();
-        RefreshSelectableRooms();
     }
 
     /// <summary>
@@ -91,7 +112,7 @@ public class MapView : MonoBehaviour
     /// </summary>
     /// <param name="from"></param>
     /// <param name="to"></param>
-    private void DrawUILine(RectTransform from, RectTransform to)
+    private Image DrawUILine(RectTransform from, RectTransform to)
     {
         RectTransform line = Instantiate(_linePrefab, transform);
         line.SetSiblingIndex(0);
@@ -111,6 +132,11 @@ public class MapView : MonoBehaviour
 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         line.localRotation = Quaternion.Euler(0, 0, angle - 90f);
+
+        Image image = line.GetComponent<Image>();
+        image.sprite = null;
+        line.gameObject.AddComponent<MapRouteDashes>();
+        return image;
     }
 
     /// <summary>
@@ -120,24 +146,27 @@ public class MapView : MonoBehaviour
     /// <param name="roomIndex"></param>
     /// <param name="roomCount"></param>
     /// <returns></returns>
-    private Vector3 GetRoomPosition(int floorIndex, int roomIndex, int roomCount)
+    private Vector2 GetRoomPosition(int floorIndex, int roomIndex, int roomCount, System.Random layoutRandom)
     {
-        _xSpacing = 200f;
-        _ySpacing = 200f;
-
-        _offsetX = -(roomCount - 1) * _xSpacing * 0.5f;
-        _offsetY = -500f;
-
-        _x = _offsetX + roomIndex * _xSpacing;
-        _y = _offsetY + floorIndex * _ySpacing;
-
-        return new Vector3(_x, _y, 0f);
+        float x = (roomIndex - (roomCount - 1) * 0.5f) * RoomSpacing;
+        float y = _firstFloorY + floorIndex * RoomSpacing;
+        x += Mathf.Lerp(-RoomHorizontalOffset, RoomHorizontalOffset, (float)layoutRandom.NextDouble());
+        return new Vector2(x, y);
     }
 
     public void UpdataPlayerPosition()
     {
-        _circle.transform.localPosition = _roomViews[GameManager.Instance.GenerateMapData.CurrentFloorIndex][GameManager.Instance.GenerateMapData.CurrentRoomIndex].transform.localPosition;
+        GenerateMapData mapData = GameManager.Instance.GenerateMapData;
+        int currentFloor = mapData.CurrentFloorIndex;
+        _circle.transform.localPosition = _roomViews[currentFloor][mapData.CurrentRoomIndex].transform.localPosition;
         _circle.transform.SetAsLastSibling();
+
+        if (_scrollRect != null)
+        {
+            _scrollRect.StopMovement();
+            _scrollRect.verticalNormalizedPosition = (float)currentFloor / Mathf.Max(1, _roomViews.Length - 1);
+        }
+
         RefreshSelectableRooms();
     }
 
@@ -148,6 +177,8 @@ public class MapView : MonoBehaviour
 
         Room currentRoom = _roomViews[currentFloor][currentIndex];
         Room[] nextRooms = currentRoom.NextRooms;
+        foreach (var (from, route) in _routes)
+            route.color = from == currentRoom ? AvailableRouteColor : RouteColor;
 
         foreach (var floor in _roomViews)
         {

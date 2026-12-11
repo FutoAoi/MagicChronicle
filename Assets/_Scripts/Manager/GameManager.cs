@@ -275,7 +275,7 @@ public class GameManager : MonoBehaviour
     {
         _generateMapData = null;
         _generateMapData = MapGenerator.GenerateMap(_mapData);
-        StageID = 0;
+        StageID = 111;
         TrySetPlayerStatus(true);
         WalletManager.Instance.ClearMoney();
     }

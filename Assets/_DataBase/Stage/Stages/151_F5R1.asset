@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e0cc7a83c410e4b8303eba8316be0a, type: 3}
+  m_Name: 151_F5R1
+  m_EditorClassIdentifier: Assembly-CSharp::StageData
+  _stageID: 151
+  _background: {fileID: 5952809498166784564, guid: a8e44803a1ee28d48891194d717b67b6, type: 3}
+  _slotSprites:
+  - {fileID: 2491605280719466173, guid: 0b6949ffbfc75034eba6864337ddf7b2, type: 3}
+  - {fileID: 6914287752625601546, guid: bb91f786afe67fa4bb879415a96a1ea5, type: 3}
+  - {fileID: -8342696951940668329, guid: adad2f645329e9d48a58420d044e81df, type: 3}
+  - {fileID: 5885764433889751652, guid: 394c218753594074ba67468a20656843, type: 3}
+  - {fileID: -8645835677812769639, guid: 1178eb536e4023744a5d139ee7c2fa67, type: 3}
+  _width: 5
+  _height: 5
+  _obstacleID: 0
+  _obstaclePos: []
+  _enemies:
+  - _enemyID: 101
+    _enemyPosition: 1
+  - _enemyID: 105
+    _enemyPosition: 2
+  - _enemyID: 101
+    _enemyPosition: 4
+  _isBossStage: 0

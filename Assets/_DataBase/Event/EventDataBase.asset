@@ -13,9 +13,18 @@ MonoBehaviour:
   m_Name: EventDataBase
   m_EditorClassIdentifier: Assembly-CSharp::EventDataBase
   _eventDatas:
-  - {fileID: 11400000, guid: 17ea927aec1e90641ad56747d5a86d72, type: 2}
+  - {fileID: 11400000, guid: e97b957c21cdecd47b76f17fb9112697, type: 2}
+  - {fileID: 11400000, guid: afafd3690e0262c4f9b22ebb367a43f6, type: 2}
   - {fileID: 11400000, guid: 64aacb1a147e13f4caf686845777bee9, type: 2}
-  - {fileID: 11400000, guid: 16e1ebd6a117a40438f719d1ad9660d2, type: 2}
-  - {fileID: 11400000, guid: 01e9f3d0c2e56f34f8cf73987fa5e028, type: 2}
-  - {fileID: 11400000, guid: e7450dc2405b0c5428af0cb8b50339e3, type: 2}
+  - {fileID: 11400000, guid: a3e0e857eb14265468e6d39cf804f626, type: 2}
   - {fileID: 11400000, guid: 7b83635bd501cb34d9393bbd201dbcc3, type: 2}
+  - {fileID: 11400000, guid: c0f88ae0581e2cb459ec1c4ab74cd546, type: 2}
+  - {fileID: 11400000, guid: b91f806289917df43b78c47a54d5a78f, type: 2}
+  - {fileID: 11400000, guid: 17ea927aec1e90641ad56747d5a86d72, type: 2}
+  - {fileID: 11400000, guid: e7450dc2405b0c5428af0cb8b50339e3, type: 2}
+  - {fileID: 11400000, guid: 8da50b8255909fb4683eb585746d6797, type: 2}
+  - {fileID: 11400000, guid: 01e9f3d0c2e56f34f8cf73987fa5e028, type: 2}
+  - {fileID: 11400000, guid: f8925d9486f50304eab022735cdfb129, type: 2}
+  - {fileID: 11400000, guid: 16e1ebd6a117a40438f719d1ad9660d2, type: 2}
+  - {fileID: 11400000, guid: 31cb0ccb5b452144185ab793e761cb87, type: 2}
+  - {fileID: 11400000, guid: 744452178483310459d90ad91284caaa, type: 2}

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Room : MonoBehaviour, IPointerClickHandler
+public class Room : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private RoomType _roomType;
     [SerializeField] private int _stageID;
@@ -14,11 +14,15 @@ public class Room : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float _pulseScale = 1.15f;
     [SerializeField] private float _pulseDuration = 0.6f;
 
+    private const float HoverScale = 1.3f;
+    private const float HoverDuration = 0.15f;
+
     private MapManager _mapManager;
     private int _floorIndex;
     private int _roomIndex;
     private Vector3 _defaultScale;
-    private Tween _pulseTween;
+    private Tween _scaleTween;
+    private bool _isHovered;
     private bool _isSelectable;
 
     public Room[] NextRooms => _nextroom;
@@ -51,19 +55,48 @@ public class Room : MonoBehaviour, IPointerClickHandler
     /// </summary>
     public void SetSelectable(bool selectable)
     {
-        _isSelectable = selectable;
-        _pulseTween?.Kill();
+        if (_isSelectable == selectable)
+            return;
 
-        if (selectable)
-        {
-            _pulseTween = transform.DOScale(_defaultScale * _pulseScale, _pulseDuration)
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo);
-        }
-        else
-        {
-            transform.localScale = _defaultScale;
-        }
+        _isSelectable = selectable;
+        if (isActiveAndEnabled && !_isHovered)
+            UpdateScale();
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        _isHovered = true;
+        UpdateScale();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        _isHovered = false;
+        UpdateScale();
+    }
+
+    private void UpdateScale()
+    {
+        _scaleTween?.Kill();
+        float scale = _isHovered ? HoverScale : 1f;
+        _scaleTween = transform.DOScale(_defaultScale * scale, HoverDuration)
+            .SetEase(Ease.OutQuad);
+
+        if (!_isHovered && _isSelectable)
+            _scaleTween.OnComplete(StartPulse);
+    }
+
+    private void StartPulse()
+    {
+        _scaleTween = transform.DOScale(_defaultScale * _pulseScale, _pulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo);
+    }
+
+    private void OnEnable()
+    {
+        if (_isSelectable)
+            StartPulse();
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -119,6 +152,9 @@ public class Room : MonoBehaviour, IPointerClickHandler
 
     private void OnDisable()
     {
-        _pulseTween?.Kill();
+        _scaleTween?.Kill();
+        _scaleTween = null;
+        _isHovered = false;
+        transform.localScale = _defaultScale;
     }
 }
