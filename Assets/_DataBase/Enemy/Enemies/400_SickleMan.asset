@@ -16,24 +16,24 @@ MonoBehaviour:
   _enemyName: "\u5211\u622E\u306E\u5BE9\u554F\u5B98 \u30A2\u30B9\u30BF\u30ED\u30C8"
   _sprite: {fileID: 21300000, guid: d7fd1366f858fd848a895b461706de31, type: 3}
   _spineEnemy: {fileID: 4342682858249155695, guid: d417e44b20386bf41a93dbda2e7be00d, type: 3}
-  _enemyHP: 60
+  _enemyHP: 300
   _enemyAP: 3
   _enemyAttackTime: 0
-  _enemyAT: 2
+  _enemyAT: 1
   _isBoss: 1
   _isShadow: 0
   _bossType: 0
   _shadowPrefab: {fileID: 0}
   _defaultBuffs: []
   _isSpecialAttack: 1
-  _enemySAT: 3
-  _canBoardInterference: 0
-  _effectTime: 0
-  _cardEffectID: 
+  _enemySAT: 1
+  _canBoardInterference: 1
+  _effectTime: 2
+  _cardEffectID: cb000000cb000000
   _canBuff: 0
   _buffs: 
-  _isSpecialAttackMagic: 1
-  _specialAttackMagic: {fileID: 556352063450104007, guid: 6b15fe70995c9684a8a2942007739e90, type: 3}
+  _isSpecialAttackMagic: 0
+  _specialAttackMagic: {fileID: 0}
   _isCallFriend: 0
   _callFriendCount: 2
   _callFriendIDs: 

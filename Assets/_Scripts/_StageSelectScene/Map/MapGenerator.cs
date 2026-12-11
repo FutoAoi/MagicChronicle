@@ -16,14 +16,31 @@ public class MapGenerator
         {
             FloorData floorData = mapData.FloorDatas[f];
 
+            List<RoomData> roomCandidates = new();
+            HashSet<(RoomType, int)> roomKeys = new();
+            foreach (RoomData roomData in floorData.RoomDatas)
+            {
+                if (roomKeys.Add((roomData.RoomType, roomData.StageID)))
+                    roomCandidates.Add(roomData);
+            }
+
+            if (roomCandidates.Count == 0)
+                throw new System.InvalidOperationException($"Floor {f} has no room candidates.");
+
             int roomCount = Random.Range(floorData.MinNodes, floorData.MaxNodes + 1);
+            List<RoomData> availableRooms = new(roomCandidates);
 
             GenerateFloorData floor = new();
             floor.Rooms = new GenerateRoomData[roomCount];
 
             for (int r = 0; r < roomCount; r++)
             {
-                RoomData baseRoom = floorData.RoomDatas[Random.Range(0, floorData.RoomDatas.Length)];
+                if (availableRooms.Count == 0)
+                    availableRooms.AddRange(roomCandidates);
+
+                int candidateIndex = Random.Range(0, availableRooms.Count);
+                RoomData baseRoom = availableRooms[candidateIndex];
+                availableRooms.RemoveAt(candidateIndex);
 
                 floor.Rooms[r] = new GenerateRoomData { FloorIndex = f, RoomIndex = r, StageID = baseRoom.StageID,RoomType = baseRoom.RoomType,IsCleared = false };
             }
