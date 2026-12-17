@@ -63,11 +63,11 @@ public class MapView : MonoBehaviour
             for (int r = 0; r < roomCount; r++)
             {
                 Room room = Instantiate(_roomPrefab, transform);
-                room.SetRoomData(floorData.Rooms[r], _mapManager);
 
                 RectTransform rt = room.GetComponent<RectTransform>();
 
                 rt.anchoredPosition = GetRoomPosition(f, r, roomCount, layoutRandom);
+                room.SetRoomData(floorData.Rooms[r], _mapManager);
 
                 _roomViews[f][r] = room;
             }

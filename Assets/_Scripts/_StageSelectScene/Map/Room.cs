@@ -9,6 +9,7 @@ public class Room : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     [SerializeField] private int _stageID;
     [SerializeField] private Room[] _nextroom;
     [SerializeField] private Image _roomImage;
+    [SerializeField, Min(1f)] private float _bossIconScale = 1.8f;
 
     [Header("-----選択可能演出-----")]
     [SerializeField] private float _pulseScale = 1.15f;
@@ -21,16 +22,15 @@ public class Room : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     private int _floorIndex;
     private int _roomIndex;
     private Vector3 _defaultScale;
+    private Vector3? _initialScale;
     private Tween _scaleTween;
     private bool _isHovered;
     private bool _isSelectable;
 
-    public Room[] NextRooms => _nextroom;
+    private bool IsBossRoom => _roomType == RoomType.Boss || _roomType == RoomType.Cronicle
+        || _roomType == RoomType.Kairos || _roomType == RoomType.Kama;
 
-    private void Awake()
-    {
-        _defaultScale = transform.localScale;
-    }
+    public Room[] NextRooms => _nextroom;
 
     /// <summary>
     /// ルーム情報セット
@@ -43,6 +43,9 @@ public class Room : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
         _roomIndex = roomData.RoomIndex;
         _mapManager = mapManager;
         _roomImage.sprite = _mapManager.RoomIconData.GetSprite(_roomType);
+        _initialScale ??= transform.localScale;
+        _defaultScale = _initialScale.Value * (IsBossRoom ? _bossIconScale : 1f);
+        transform.localScale = _defaultScale;
     }
 
     public void SetNextRoom(Room[] nextRoom)
@@ -127,7 +130,7 @@ public class Room : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
                 FadeManager.Instance.FadePanel(true, () => _mapManager.ShopGreeding());
             });
         }
-        else if (_roomType == RoomType.Boss)
+        else if (IsBossRoom)
         {
             GameManager.Instance.StageID = _stageID;
             _mapManager.MoveTo(_roomIndex, true);

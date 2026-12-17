@@ -33,7 +33,7 @@ MonoBehaviour:
   _canBuff: 0
   _buffs: 
   _isSpecialAttackMagic: 1
-  _specialAttackMagic: {fileID: 556352063450104007, guid: c279599280d0b1e46a681f5d2489789a, type: 3}
+  _specialAttackMagic: {fileID: 7594274036529306295, guid: 81a38eef230dd074c88f431038e21a99, type: 3}
   _isCallFriend: 0
   _callFriendCount: 2
   _callFriendIDs: 
