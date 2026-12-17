@@ -173,7 +173,8 @@ public enum EventResultType : byte
     Buff,
     Gold,
     Heal,
-    Damage
+    Damage,
+    Kairos
 }
 
 public enum DescriptionTargetType

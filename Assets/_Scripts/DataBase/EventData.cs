@@ -14,7 +14,9 @@ public class EventData : ScriptableObject
     public int EventID => _eventID;
     public string Name => GetLocalizedText("NAME", _name);
     public string Description => GetLocalizedText("DESC", _description);
-    public Sprite BackGround => GameManager.Instance.PlayerDataBase.GetPlayerData(GameManager.Instance.PlayerType).EventImage;
+    public Sprite BackGround => _backGround != null ? _backGround :
+        GameManager.Instance.PlayerDataBase.GetPlayerData(GameManager.Instance.PlayerType).EventImage;
+
     public EventChoice[] Choices => _choices;
 
     private const string LOCALIZE_TABLE = "MagicChronicle";
