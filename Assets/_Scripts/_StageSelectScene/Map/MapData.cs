@@ -8,7 +8,10 @@ public enum RoomType
     Rest,
     Event,
     Shop,
-    Boss
+    Boss,
+    Cronicle,
+    Kairos,
+    Kama
 }
 
 [CreateAssetMenu(menuName = "Map/MapData")]

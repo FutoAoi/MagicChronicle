@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 20Floor
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   _roomDatas:
-  - _roomType: 4
+  - _roomType: 8
     _stageID: 0
   _minNodes: 1
   _maxNodes: 1

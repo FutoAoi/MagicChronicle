@@ -14,14 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomIconData
   _roomIconEntries:
   - _roomType: 1
-    _roomIcon: {fileID: 21300000, guid: c953a72d207241a4788c980456ee69d0, type: 3}
+    _roomIcon: {fileID: 21300000, guid: c9d37d3e628a4a449bb53da6e6414af4, type: 3}
   - _roomType: 2
-    _roomIcon: {fileID: 21300000, guid: 0a93ddc43574f1349b4757ac2b4a9645, type: 3}
+    _roomIcon: {fileID: 21300000, guid: 3807a75e69379a340a9cdd0e0fa32ec7, type: 3}
   - _roomType: 4
-    _roomIcon: {fileID: 21300000, guid: 3ee46f7249538184b8935307eaaa93e7, type: 3}
+    _roomIcon: {fileID: 21300000, guid: b4d3e88b0d705964cb068f3ec3911b42, type: 3}
   - _roomType: 5
-    _roomIcon: {fileID: 21300000, guid: 88aeb74be7925dd4aa68ea070a3d0867, type: 3}
+    _roomIcon: {fileID: 21300000, guid: 36c369ce43ab79945899505f2fad1441, type: 3}
   - _roomType: 6
-    _roomIcon: {fileID: 21300000, guid: d7fd1366f858fd848a895b461706de31, type: 3}
+    _roomIcon: {fileID: 21300000, guid: e1fc2b27c40f3064081c353ae5522958, type: 3}
   - _roomType: 3
-    _roomIcon: {fileID: 8746419863116862090, guid: 566fdd0ac0c51d649920f876e5962c61, type: 3}
+    _roomIcon: {fileID: 21300000, guid: d1cdc36baa0d43d4d926f96cff303e88, type: 3}
+  - _roomType: 7
+    _roomIcon: {fileID: 21300000, guid: 451439595883c7347bcc9f4cdfd4516e, type: 3}
+  - _roomType: 8
+    _roomIcon: {fileID: 21300000, guid: 22f014d4a95626645b45602f80a90941, type: 3}
+  - _roomType: 9
+    _roomIcon: {fileID: 21300000, guid: 874ec1f648d6b5e42ac4bd047bfd3200, type: 3}

@@ -54,6 +54,7 @@ MonoBehaviour:
   _stageID: 0
   _nextroom: []
   _roomImage: {fileID: 5116110501743048507}
+  _bossIconScale: 1.8
   _pulseScale: 1.15
   _pulseDuration: 0.6
 --- !u!222 &8588625237552088677
