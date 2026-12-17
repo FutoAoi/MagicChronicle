@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 50167b6f603d28246a7b43eb3269874b
+guid: fcc15a44de07b3c43a129f48bef78dec
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7577970658790045624
-    second: Image_720x1000_UI_CardFrame_berserker_0
+      213: -849174289549750480
+    second: "\u6012\u308A\u5F31\u4F53_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Image_720x1000_UI_CardFrame_berserker_0
+      name: "\u6012\u308A\u5F31\u4F53_0"
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 720
-        height: 1000
+        y: 5
+        width: 511
+        height: 507
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8488c7ce5d3a5d690800000000000000
-      internalID: -7577970658790045624
+      spriteID: 03f0ef69b702734f0800000000000000
+      internalID: -849174289549750480
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Image_720x1000_UI_CardFrame_berserker_0: -7577970658790045624
+      "\u6012\u308A\u5F31\u4F53_0": -849174289549750480
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

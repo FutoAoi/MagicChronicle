@@ -83,7 +83,7 @@ public class StagePlayer : CharacterBase
     {
         CriAudioManager.Instance.StopBgm();
         CriAudioManager.Instance.PlaySe("SE_HP0");
-        var track = _skeletonAnimation.AnimationState.SetAnimation(0, "deth_motion", false);
+        var track = _skeletonAnimation.AnimationState.SetAnimation(0, "death_motion", false);
         yield return new WaitForSeconds(track.Animation.Duration * 5f / 16f);
         CriAudioManager.Instance.PlaySe("SE_PlayerFallDown1");
         yield return new WaitForSeconds(track.Animation.Duration * 5f / 16f);

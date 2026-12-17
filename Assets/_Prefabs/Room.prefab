@@ -54,6 +54,8 @@ MonoBehaviour:
   _stageID: 0
   _nextroom: []
   _roomImage: {fileID: 5116110501743048507}
+  _pulseScale: 1.15
+  _pulseDuration: 0.6
 --- !u!222 &8588625237552088677
 CanvasRenderer:
   m_ObjectHideFlags: 0
