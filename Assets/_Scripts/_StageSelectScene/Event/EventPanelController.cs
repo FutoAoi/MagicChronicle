@@ -23,6 +23,7 @@ public class EventPanelController : MonoBehaviour
     [SerializeField] private EventResultPanelBase _goldResultPanel;
     [SerializeField] private EventResultPanelBase _healResultPanel;
     [SerializeField] private EventResultPanelBase _damageResultPanel;
+    [SerializeField] private EventResultPanelBase _kairosResultPanel;
 
     [Header("-----データ-----")]
     [SerializeField, Tooltip("イベントのデータベース")] private EventDataBase _eventDataBase;
@@ -131,6 +132,7 @@ public class EventPanelController : MonoBehaviour
             EventResultType.Gold => _goldResultPanel,
             EventResultType.Heal => _healResultPanel,
             EventResultType.Damage => _damageResultPanel,
+            EventResultType.Kairos => _kairosResultPanel,
             _ => null
         };
         if (panel == null) return false;
@@ -147,6 +149,7 @@ public class EventPanelController : MonoBehaviour
         _goldResultPanel.gameObject.SetActive(false);
         _healResultPanel.gameObject.SetActive(false);
         _damageResultPanel.gameObject.SetActive(false);
+        _kairosResultPanel.gameObject.SetActive(false);
     }
 
     public void OnResultTextFinished()

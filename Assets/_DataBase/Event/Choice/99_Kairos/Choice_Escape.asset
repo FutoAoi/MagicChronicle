@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 841466d708f25044e9924998fbd238fc, type: 3}
+  m_Name: Choice_Escape
+  m_EditorClassIdentifier: Assembly-CSharp::EventChoice
+  _choiceText: "\u3053\u3053\u304B\u3089\u7ACB\u3061\u53BB\u308B"
+  _resultText: "\u305D\u306E\u5834\u304B\u3089\u7ACB\u3061\u53BB\u308D\u3046\u3068\u3057\u305F\u3068\u304D\u3001\\n\u5C01\u5370\u304B\u3089\u4F55\u8005\u304B\u304C\u98DB\u3073\u51FA\u3057\u3066\u304D\u305F\uFF01\\n\u30AF\u30AF\u30AF...\\n\u3088\u3046\u3084\u304F\u3053\u306E\u6642\u304C\u6765\u305F\u304B..."
+  _eventEffects:
+  - rid: 4580086402652307545
+  references:
+    version: 2
+    RefIds:
+    - rid: 4580086402652307545
+      type: {class: EventKairos, ns: , asm: Assembly-CSharp}
+      data: 
