@@ -2533,6 +2533,30 @@ MonoBehaviour:
     m_Localized: Name
     m_Metadata:
       m_Items: []
+  - m_Id: 26434423555162112
+    m_Localized: (Spirit Sigil) Apply Strangth +1 to all enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26436315081408512
+    m_Localized: Muscle Strengthening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26437206601695232
+    m_Localized: Heal All Enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26439859800965120
+    m_Localized: (Spirit Sigil) Restores 5 HP to all enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26442709968945152
+    m_Localized: Deletion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26442898096062464
+    m_Localized: (Spirit Sigil) Destroys the 3x3 magic circle around it
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

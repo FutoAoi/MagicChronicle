@@ -2359,6 +2359,30 @@ MonoBehaviour:
     m_Key: UI_SERECT_NAME
     m_Metadata:
       m_Items: []
+  - m_Id: 26434423555162112
+    m_Key: CARD_204_DESC_COLOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26436315081408512
+    m_Key: CARD_204_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26437206601695232
+    m_Key: CARD_205_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26439859800965120
+    m_Key: CARD_205_DESC_COLOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26442709968945152
+    m_Key: CARD_206_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26442898096062464
+    m_Key: CARD_206_DESC_COLOR
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

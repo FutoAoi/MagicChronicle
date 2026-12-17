@@ -15,7 +15,7 @@ MonoBehaviour:
   _enemyID: 600
   _enemyName: "\u539F\u5275\u306E\u7DE8\u7E82\u8005 \u30AF\u30ED\u30CB\u30AF\u30EB"
   _sprite: {fileID: 21300000, guid: d7fd1366f858fd848a895b461706de31, type: 3}
-  _spineEnemy: {fileID: 1903546067699943449, guid: c73aeab12c5b2394dbb85ce0b736349b, type: 3}
+  _spineEnemy: {fileID: 4397725135236525427, guid: bb4f1c2480f218d4888e366f021f9f1e, type: 3}
   _enemyHP: 1000
   _enemyAP: 3
   _enemyAttackTime: 1
@@ -29,12 +29,12 @@ MonoBehaviour:
   _enemySAT: 1
   _canBoardInterference: 1
   _effectTime: 2
-  _cardEffectID: cb000000cb000000
+  _cardEffectID: ce000000
   _canBuff: 0
-  _buffs:
+  _buffs: 
   _isSpecialAttackMagic: 0
   _specialAttackMagic: {fileID: 0}
-  _isCallFriend: 0
+  _isCallFriend: 1
   _callFriendCount: 2
-  _callFriendIDs:
+  _callFriendIDs: 650000006600000067000000
   _rewardAmount: e8030000dc050000
