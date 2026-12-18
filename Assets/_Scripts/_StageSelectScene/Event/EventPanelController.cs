@@ -100,11 +100,18 @@ public class EventPanelController : MonoBehaviour
             child.gameObject.SetActive(false);
         }
 
-        _resultText.text = choice.ResultText;
-        _resultText.gameObject.SetActive(true);
-        _hpBarController.HpBarUpdate(GameManager.Instance.PlayerStatus.PlayerCurrentHp, GameManager.Instance.PlayerStatus.PlayerMaxHp);
-        _resultText.gameObject.SetActive(true);
-        _resultEventText.PlayAnimation(choice.ResultText);
+        if(!_currentEventData.IsKairosEvent)
+        {
+            _resultText.text = choice.ResultText;
+            _resultText.gameObject.SetActive(true);
+            _hpBarController.HpBarUpdate(GameManager.Instance.PlayerStatus.PlayerCurrentHp, GameManager.Instance.PlayerStatus.PlayerMaxHp);
+            _resultText.gameObject.SetActive(true);
+            _resultEventText.PlayAnimation(choice.ResultText);
+        }
+        else
+        {
+            OnResultTextFinished();
+        }
     }
 
     private void ClosePanel()

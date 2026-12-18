@@ -10,6 +10,7 @@ public class EventData : ScriptableObject
     [SerializeField, Tooltip("イベントテキスト")] private string _description;
     [SerializeField, Tooltip("背景")] private Sprite _backGround;
     [SerializeField, Tooltip("選択肢")] private EventChoice[] _choices;
+    [SerializeField, Tooltip("カイロス型イベントか")] private bool _isKairosEvent = false;
 
     public int EventID => _eventID;
     public string Name => GetLocalizedText("NAME", _name);
@@ -18,6 +19,7 @@ public class EventData : ScriptableObject
         GameManager.Instance.PlayerDataBase.GetPlayerData(GameManager.Instance.PlayerType).EventImage;
 
     public EventChoice[] Choices => _choices;
+    public bool IsKairosEvent => _isKairosEvent;
 
     private const string LOCALIZE_TABLE = "MagicChronicle";
 
