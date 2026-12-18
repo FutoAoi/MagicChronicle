@@ -276,8 +276,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 761826947}
   m_HandleRect: {fileID: 761826946}
   m_Direction: 2
-  m_Value: 0
-  m_Size: 0.5790707
+  m_Value: -0.00000015797893
+  m_Size: 0.57892716
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1896,6 +1896,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 49bed1893a1c7114c9c13c35b20140c6, type: 3}
+--- !u!1 &279285884 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5034712366958761835, guid: 3f76e0674276e344cbee0610f8e6b059, type: 3}
+  m_PrefabInstance: {fileID: 3494445566121965272}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &282776225
 GameObject:
   m_ObjectHideFlags: 0
@@ -11284,8 +11289,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1110753830}
   m_HandleRect: {fileID: 1110753829}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 0.99999994
+  m_Value: 1
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -15409,7 +15414,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 772.6999}
+  m_AnchoredPosition: {x: 0, y: 772.7001}
   m_SizeDelta: {x: 0, y: 1835.7}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1900524909
@@ -17435,7 +17440,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1605789670605739336
 GameObject:
   m_ObjectHideFlags: 0
@@ -17667,9 +17672,9 @@ MonoBehaviour:
   _onFinished:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2143553044}
         m_TargetAssemblyTypeName: EventPanelController, Assembly-CSharp
-        m_MethodName: OnResultTextFinished
+        m_MethodName: OnResultPanelTextFinished
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -17682,7 +17687,19 @@ MonoBehaviour:
   _nextAction:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1193147026}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 279285884}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -18485,7 +18502,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &6547871703285771587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18533,7 +18550,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &7240425676993066282
 MonoBehaviour:
   m_ObjectHideFlags: 0

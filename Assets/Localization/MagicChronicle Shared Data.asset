@@ -2383,6 +2383,10 @@ MonoBehaviour:
     m_Key: CARD_206_DESC_COLOR
     m_Metadata:
       m_Items: []
+  - m_Id: 26795181663993856
+    m_Key: EVENTRESULT_Kairos
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

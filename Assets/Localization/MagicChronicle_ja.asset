@@ -2395,6 +2395,10 @@ MonoBehaviour:
     m_Localized: "(\u970A\u9663) \u5468\u308A3*3\u306E\u9B54\u6CD5\u9663\u3092\u7834\u58CA\u3059\u308B"
     m_Metadata:
       m_Items: []
+  - m_Id: 26795181663993856
+    m_Localized: "\u30AB\u30A4\u30ED\u30B9\u767B\u5834\uFF01\uFF01\n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

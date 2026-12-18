@@ -2557,6 +2557,10 @@ MonoBehaviour:
     m_Localized: (Spirit Sigil) Destroys the 3x3 magic circle around it
     m_Metadata:
       m_Items: []
+  - m_Id: 26795181663993856
+    m_Localized: Kairos Makes an Appearance
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
