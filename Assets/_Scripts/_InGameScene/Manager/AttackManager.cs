@@ -238,74 +238,106 @@ public class AttackManager : MonoBehaviour
             }
             count = 0;
 
-            //特殊攻撃魔法
-            foreach (Enemy enemy in _stageManager.EnemyList)
-            {
-                if (enemy.IsBoss && _stageManager.BossPos != count)   // ボスは1回だけ
-                {
-                    count++;
-                    continue;
-                }
-                if (enemy.IsSpecialAttack && enemy.Data.IsSpecialAttackMagic && !enemy.IsDead)
-                {
-                    yield return new WaitForSeconds(enemy.PlaySpecialAttackMotion());
-
-                    CriAudioManager.Instance.PlaySe("SE_MagicShot");
-                    _enemyPos = new Vector2Int(count, _width - 1);
-                    _enemyRectTr = enemy.GetComponent<RectTransform>();
-                    StartCoroutine(AttackTurn(false, enemy.Data.SpecialAttackMagic, true));
-                    yield return new WaitUntil(() => _isFinishEnemyAttack);
-                    _isFinishEnemyAttack = false;
-
-                    if (_gameManager.Player.IsDead) yield break;
-                }
-                count++;
-            }
-            count = 0;
-
-            //仲間呼ぶ
-            if (_stageManager.Stage.IsBossStage)
+            if(IsKairosStage(out var kairosAttackType))
             {
                 Enemy boss = _stageManager.EnemyList[_stageManager.BossPos.GetValueOrDefault()];
-                Debug.Log("ボスの特殊攻撃フラグ: " + boss.IsSpecialAttack);
-                if (boss.Data.IsCallFriend && boss.IsSpecialAttack)
-                {
-                    List<Enemy> deadEnemies = new List<Enemy>();
-                    foreach (Enemy enemy in _stageManager.EnemyList)
+                if(boss.IsSpecialAttack)
+                    switch (kairosAttackType)
                     {
-                        if (enemy.IsDead)
-                        {
-                            deadEnemies.Add(enemy);
-                        }
+                        case KairosAttackType.OriginalAttack:
+
+                            yield return new WaitForSeconds(boss.PlaySpecialAttackMotion());
+
+                            CriAudioManager.Instance.PlaySe("SE_MagicShot");
+                            _enemyPos = new Vector2Int(count, _width - 1);
+                            _enemyRectTr = boss.GetComponent<RectTransform>();
+                            StartCoroutine(AttackTurn(false, boss.Data.SpecialAttackMagic, true));
+                            yield return new WaitUntil(() => _isFinishEnemyAttack);
+                            _isFinishEnemyAttack = false;
+                            break;
+                        case KairosAttackType.OriginalMagic:
+
+                            StartCoroutine(boss.SetMagicCircle());
+
+                            yield return new WaitUntil(() => _isFinishSpecialAttack);
+                            _isFinishSpecialAttack = false;
+                            boss.FinishAttack();
+                            break;
                     }
 
-                    Debug.Log("呼び出し可能な敵の数: " + deadEnemies.Count);
-                    if (deadEnemies.Count <= boss.Data.CallFriendCount && deadEnemies.Count > 0)
-                    {
-                        deadEnemies[UnityEngine.Random.Range(0, deadEnemies.Count)]
-                            .Replace(boss.Data.CallFriendIDs[UnityEngine.Random.Range(0, boss.Data.CallFriendIDs.Length)]);
-                        yield return new WaitForSeconds(boss.PlaySpecialAttackMotion());
-                    }
-                }
+                if (_gameManager.Player.IsDead) yield break;
             }
-
-            //盤面干渉
-            foreach (Enemy enemy in _stageManager.EnemyList)
+            else
             {
-                if (enemy.IsSpecialAttack)
+                //特殊攻撃魔法
+                foreach (Enemy enemy in _stageManager.EnemyList)
                 {
-                    if (enemy.IsBoss && _stageManager.BossPos != count)
+                    if (enemy.IsBoss && _stageManager.BossPos != count)   // ボスは1回だけ
                     {
                         count++;
                         continue;
                     }
-                    StartCoroutine(enemy.SetMagicCircle());
+                    if (enemy.IsSpecialAttack && enemy.Data.IsSpecialAttackMagic && !enemy.IsDead)
+                    {
+                        yield return new WaitForSeconds(enemy.PlaySpecialAttackMotion());
 
-                    yield return new WaitUntil(() => _isFinishSpecialAttack);
-                    _isFinishSpecialAttack = false;
-                    enemy.FinishAttack();
+                        CriAudioManager.Instance.PlaySe("SE_MagicShot");
+                        _enemyPos = new Vector2Int(count, _width - 1);
+                        _enemyRectTr = enemy.GetComponent<RectTransform>();
+                        StartCoroutine(AttackTurn(false, enemy.Data.SpecialAttackMagic, true));
+                        yield return new WaitUntil(() => _isFinishEnemyAttack);
+                        _isFinishEnemyAttack = false;
+
+                        if (_gameManager.Player.IsDead) yield break;
+                    }
+                    count++;
                 }
-                count++;
+                count = 0;
+
+                //仲間呼ぶ
+                if (_stageManager.Stage.IsBossStage)
+                {
+                    Enemy boss = _stageManager.EnemyList[_stageManager.BossPos.GetValueOrDefault()];
+                    Debug.Log("ボスの特殊攻撃フラグ: " + boss.IsSpecialAttack);
+                    if (boss.Data.IsCallFriend && boss.IsSpecialAttack)
+                    {
+                        List<Enemy> deadEnemies = new List<Enemy>();
+                        foreach (Enemy enemy in _stageManager.EnemyList)
+                        {
+                            if (enemy.IsDead)
+                            {
+                                deadEnemies.Add(enemy);
+                            }
+                        }
+
+                        Debug.Log("呼び出し可能な敵の数: " + deadEnemies.Count);
+                        if (deadEnemies.Count <= boss.Data.CallFriendCount && deadEnemies.Count > 0)
+                        {
+                            deadEnemies[UnityEngine.Random.Range(0, deadEnemies.Count)]
+                                .Replace(boss.Data.CallFriendIDs[UnityEngine.Random.Range(0, boss.Data.CallFriendIDs.Length)]);
+                            yield return new WaitForSeconds(boss.PlaySpecialAttackMotion());
+                        }
+                    }
+                }
+
+                //盤面干渉
+                foreach (Enemy enemy in _stageManager.EnemyList)
+                {
+                    if (enemy.IsSpecialAttack)
+                    {
+                        if (enemy.IsBoss && _stageManager.BossPos != count)
+                        {
+                            count++;
+                            continue;
+                        }
+                        StartCoroutine(enemy.SetMagicCircle());
+
+                        yield return new WaitUntil(() => _isFinishSpecialAttack);
+                        _isFinishSpecialAttack = false;
+                        enemy.FinishAttack();
+                    }
+                    count++;
+                }
             }
 
 
@@ -335,5 +367,13 @@ public class AttackManager : MonoBehaviour
     public void SwichTurn(bool isPlayer)
     {
         _isPlayerTurn = isPlayer;
+    }
+
+    private bool IsKairosStage(out KairosAttackType kairosAttackType)
+    {
+        kairosAttackType = (KairosAttackType)UnityEngine.Random.Range(0, 
+            System.Enum.GetValues(typeof(KairosAttackType)).Length);
+        return _stageManager.Stage.IsBossStage &&
+            _stageManager.EnemyList[(int)_stageManager.BossPos].Data.BossType == BossType.Kairos;
     }
 }

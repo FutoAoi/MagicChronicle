@@ -254,21 +254,20 @@ public class Enemy : CharacterBase
             }
 
             //空Slotリストの中から抽選
-            foreach (int cardID in _enemy.CardEffectID)
+            int cardID = _enemy.CardEffectID[Random.Range(0, _enemy.CardEffectID.Length)];
+            if (emptyTiles.Count == 0)
             {
-                if (emptyTiles.Count == 0)
-                {
-                    Debug.LogWarning("空きマスが足りませんでした");
-                    break;
-                }
-
+                Debug.LogWarning("空きマスが足りませんでした");
+            }
+            else
+            {
                 int index = Random.Range(0, emptyTiles.Count);
-                emptyTiles[index].PlaceCard(cardID,true);
+                emptyTiles[index].PlaceCard(cardID, true);
                 emptyTiles.RemoveAt(index);
                 CriAudioManager.Instance.PlaySe("SE_MagicCirclePut");
-
-                yield return null;
             }
+
+            yield return null;
         }
         
         _gameManager.AttackManager.FinishEnemySpecialAttack(false);

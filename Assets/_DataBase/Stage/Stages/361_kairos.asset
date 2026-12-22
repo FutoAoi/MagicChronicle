@@ -25,6 +25,6 @@ MonoBehaviour:
   _obstacleID: 0
   _obstaclePos: []
   _enemies:
-  - _enemyID: 400
+  - _enemyID: 700
     _enemyPosition: 2
   _isBossStage: 1

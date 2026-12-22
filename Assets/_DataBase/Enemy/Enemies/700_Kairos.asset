@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51e2a5f21979bbf47aa58b65548b088c, type: 3}
+  m_Name: 700_Kairos
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  _enemyID: 700
+  _enemyName: "\u7981\u5FCC\u306E\u7C12\u596A\u8005 \u30AB\u30A4\u30ED\u30B9"
+  _sprite: {fileID: 21300000, guid: e0c547464b0fbf843a33d8b6f09e13a7, type: 3}
+  _spineEnemy: {fileID: 4397725135236525427, guid: bb4f1c2480f218d4888e366f021f9f1e, type: 3}
+  _enemyHP: 1000
+  _enemyAP: 6
+  _enemyAttackTime: 1
+  _enemyAT: 1
+  _isBoss: 1
+  _isShadow: 0
+  _bossType: 3
+  _shadowPrefab: {fileID: 0}
+  _defaultBuffs: []
+  _isSpecialAttack: 1
+  _enemySAT: 3
+  _canBoardInterference: 1
+  _effectTime: 1
+  _cardEffectID: ce000000
+  _canBuff: 0
+  _buffs: 
+  _isSpecialAttackMagic: 1
+  _specialAttackMagic: {fileID: 7594274036529306295, guid: 81a38eef230dd074c88f431038e21a99, type: 3}
+  _isCallFriend: 0
+  _callFriendCount: 2
+  _callFriendIDs: 
+  _rewardAmount: 1f4e0000204e0000
