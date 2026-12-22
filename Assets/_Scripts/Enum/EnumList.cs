@@ -183,3 +183,10 @@ public enum DescriptionTargetType
     Buff,
     Other 
 }
+
+public enum KairosAttackType
+{
+    OriginalAttack,
+    OriginalMagic
+
+}

@@ -22,7 +22,7 @@ MonoBehaviour:
   _enemyAT: 1
   _isBoss: 1
   _isShadow: 0
-  _bossType: 0
+  _bossType: 2
   _shadowPrefab: {fileID: 0}
   _defaultBuffs: []
   _isSpecialAttack: 1
